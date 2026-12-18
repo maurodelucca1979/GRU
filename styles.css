@@ -1,0 +1,439 @@
+:root {
+  --pine-deep: #061811;
+  --pine-mid: #0d2b1f;
+  --pine-light: #143d2b;
+  --crimson: #b91c2e;
+  --crimson-bright: #d62839;
+  --gold: #f4cf6d;
+  --gold-deep: #d9a441;
+  --gold-soft: rgba(244, 207, 109, 0.42);
+  --snow-white: #fffdf8;
+  --card-bg: rgba(12, 34, 24, 0.78);
+  --card-border: rgba(244, 207, 109, 0.38);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--snow-white);
+  background-color: var(--pine-deep);
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(185, 28, 46, 0.28), transparent 44%),
+    radial-gradient(circle at 85% 22%, rgba(244, 207, 109, 0.16), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(20, 61, 43, 0.55), transparent 55%),
+    linear-gradient(175deg, var(--pine-deep) 0%, var(--pine-mid) 52%, var(--pine-light) 100%);
+  background-attachment: fixed;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Top Christmas fairy lights */
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 0 0.5rem;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.light-wire {
+  position: absolute;
+  top: -14px;
+  left: -2%;
+  right: -2%;
+  height: 22px;
+  border-bottom: 2px solid rgba(13, 43, 31, 0.9);
+  border-radius: 50%;
+}
+
+.bulb {
+  position: relative;
+  width: 11px;
+  height: 16px;
+  margin-top: 7px;
+  border-radius: 50% 50% 55% 55%;
+  flex-shrink: 0;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 2px 2px 0 0;
+  background: #233b2e;
+}
+
+.bulb--red {
+  background: #ff4757;
+  box-shadow: 0 0 12px 3px rgba(255, 71, 87, 0.65);
+  animation-delay: 0s;
+}
+
+.bulb--gold {
+  background: #ffd166;
+  box-shadow: 0 0 12px 3px rgba(255, 209, 102, 0.65);
+  animation-delay: -0.6s;
+}
+
+.bulb--green {
+  background: #2ed573;
+  box-shadow: 0 0 12px 3px rgba(46, 213, 115, 0.6);
+  animation-delay: -1.2s;
+}
+
+.bulb--warm {
+  background: #fff5d6;
+  box-shadow: 0 0 12px 3px rgba(255, 245, 214, 0.65);
+  animation-delay: -1.8s;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.08);
+  }
+  50% {
+    opacity: 0.45;
+    filter: brightness(0.75);
+  }
+}
+
+/* Falling snow layer */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.flake {
+  position: absolute;
+  top: -10%;
+  color: rgba(255, 253, 248, 0.85);
+  text-shadow: 0 0 8px rgba(255, 253, 248, 0.45);
+  user-select: none;
+  animation: snowfall linear infinite;
+}
+
+.flake-1  { left: 4%;  font-size: 1.05rem; opacity: 0.65; animation-duration: 13s; animation-delay: -2s; }
+.flake-2  { left: 10%; font-size: 0.9rem;  opacity: 0.55; animation-duration: 10s; animation-delay: -6s; }
+.flake-3  { left: 16%; font-size: 1.25rem; opacity: 0.72; animation-duration: 15s; animation-delay: -4s; }
+.flake-4  { left: 22%; font-size: 0.8rem;  opacity: 0.5;  animation-duration: 11s; animation-delay: -9s; }
+.flake-5  { left: 29%; font-size: 0.95rem; opacity: 0.62; animation-duration: 14s; animation-delay: -1s; }
+.flake-6  { left: 35%; font-size: 1.1rem;  opacity: 0.52; animation-duration: 12s; animation-delay: -7s; }
+.flake-7  { left: 42%; font-size: 1.15rem; opacity: 0.68; animation-duration: 16s; animation-delay: -5s; }
+.flake-8  { left: 48%; font-size: 0.85rem; opacity: 0.48; animation-duration: 9.5s; animation-delay: -3s; }
+.flake-9  { left: 55%; font-size: 1.2rem;  opacity: 0.64; animation-duration: 14.5s; animation-delay: -8s; }
+.flake-10 { left: 61%; font-size: 0.95rem; opacity: 0.55; animation-duration: 11.5s; animation-delay: -1.5s; }
+.flake-11 { left: 68%; font-size: 1.05rem; opacity: 0.7;  animation-duration: 13.5s; animation-delay: -10s; }
+.flake-12 { left: 74%; font-size: 0.85rem; opacity: 0.5;  animation-duration: 10.5s; animation-delay: -4.5s; }
+.flake-13 { left: 80%; font-size: 1.3rem;  opacity: 0.66; animation-duration: 15.5s; animation-delay: -7.5s; }
+.flake-14 { left: 86%; font-size: 0.9rem;  opacity: 0.54; animation-duration: 12.5s; animation-delay: -2.5s; }
+.flake-15 { left: 91%; font-size: 1.1rem;  opacity: 0.62; animation-duration: 14s; animation-delay: -11s; }
+.flake-16 { left: 96%; font-size: 0.85rem; opacity: 0.48; animation-duration: 11s; animation-delay: -5.5s; }
+.flake-17 { left: 52%; font-size: 0.9rem;  opacity: 0.58; animation-duration: 17s; animation-delay: -12s; }
+.flake-18 { left: 26%; font-size: 1rem;    opacity: 0.52; animation-duration: 12.8s; animation-delay: -6.2s; }
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-10px, 112vh, 0) rotate(360deg);
+  }
+}
+
+/* Main layout */
+.page {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 880px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(2.8rem, 6vw, 4rem) clamp(1rem, 3.5vw, 2rem) clamp(4.5rem, 9vw, 6.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.2rem, 2.8vw, 1.85rem);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.holly-icon {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+.holly-icon--right {
+  transform: scaleX(-1);
+}
+
+.site-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 5.2vw, 3.3rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  color: var(--gold);
+  text-shadow:
+    0 2px 16px rgba(244, 207, 109, 0.28),
+    0 3px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Video section */
+.video-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid var(--gold-soft);
+  background: #040d09;
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.58),
+    0 0 32px rgba(185, 28, 46, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.video-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.audio-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border: 0;
+  background: rgba(6, 24, 17, 0.64);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.22s ease;
+  z-index: 2;
+}
+
+.audio-overlay[hidden] {
+  display: none;
+}
+
+.audio-overlay:hover,
+.audio-overlay:focus-visible {
+  background: rgba(6, 24, 17, 0.48);
+  outline: none;
+}
+
+.audio-overlay-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.92rem 1.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--crimson-bright) 0%, #991625 100%);
+  border: 1.5px solid var(--gold);
+  color: var(--snow-white);
+  font-family: inherit;
+  font-size: clamp(1rem, 2.3vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(244, 207, 109, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.audio-overlay:hover .audio-overlay-pill,
+.audio-overlay:focus-visible .audio-overlay-pill {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 28px rgba(244, 207, 109, 0.5);
+}
+
+.video-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.replay-btn {
+  appearance: none;
+  border: 1px solid rgba(244, 207, 109, 0.42);
+  background: rgba(139, 20, 35, 0.72);
+  color: var(--snow-white);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.54rem 1.18rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.replay-btn:hover,
+.replay-btn:focus-visible {
+  background: rgba(185, 28, 46, 0.9);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Christmas greeting card */
+.greeting-card {
+  position: relative;
+  width: 100%;
+  padding: clamp(1.4rem, 3.2vw, 2.25rem) clamp(1.25rem, 4vw, 2.75rem);
+  border-radius: 18px;
+  background:
+    linear-gradient(155deg, rgba(185, 28, 46, 0.2), rgba(12, 34, 24, 0.86) 55%),
+    var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.44),
+    0 0 0 1px rgba(244, 207, 109, 0.14) inset;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.card-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 0.95rem;
+}
+
+.card-ornament--bottom {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+.ornament-line {
+  width: min(84px, 18vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.8;
+}
+
+.christmas-emblem {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+
+.ornament-star {
+  color: var(--gold);
+  font-size: 0.95rem;
+}
+
+.greeting-text {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.18rem, 2.55vw, 1.58rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--snow-white);
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.closing-note {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5), 0 0 18px rgba(244, 207, 109, 0.28);
+}
+
+/* Decorative winter silhouette at bottom */
+.winter-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(54px, 8vw, 92px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.winter-footer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 540px) {
+  .video-wrapper,
+  .greeting-card {
+    border-radius: 14px;
+  }
+
+  .holly-icon {
+    width: 30px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb,
+  .flake {
+    animation: none;
+  }
+
+  .audio-overlay,
+  .audio-overlay-pill,
+  .replay-btn {
+    transition: none;
+  }
+}
